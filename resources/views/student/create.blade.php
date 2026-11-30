@@ -1,11 +1,20 @@
 <x-layouts.app title="Create Student">
-    <h1>Create Student</h1>
+    <header class="page-header">
+        <div>
+            <p class="eyebrow">Student directory</p>
+            <h1>Add a student</h1>
+            <p class="page-description">Add a student record to the institute directory.</p>
+        </div>
+        <a href="{{ route('students.index') }}" class="btn btn-quiet">← All students</a>
+    </header>
 
-    <form action="{{ route('students.store') }}" method="POST">
+    <form action="{{ route('students.store') }}" method="POST" class="form-card">
         @csrf
         <x-students.form :student="new \App\Models\Student()" />
 
-        <button type="submit" class="btn">Create Student</button>
-        <a href="{{ route('students.index') }}">Cancel</a>
+        <div class="form-actions">
+            <button type="submit" class="btn">Save student</button>
+            <a href="{{ route('students.index') }}" class="btn btn-quiet">Cancel</a>
+        </div>
     </form>
 </x-layouts.app>

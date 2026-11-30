@@ -11,23 +11,22 @@ class CourseController extends Controller
 {
     public function index(Request $request)
     {
-        $user = $request->user();
-
-        $courses = $user->role === 'admin'
-            ? Course::latest()->get()
-            : $user->courses()->latest()->get();
-
-        return view('course.list', ['courses' => $courses]);
+        return view('course.list', [
+            'courses' => Course::latest()->get(),
+        ]);
     }
 
     public function create()
     {
+        Gate::authorize('manage-records');
+
         return view('course.create');
     }
 
     public function store(Request $request)
     {
-        // Owner comes from the logged-in user, never from the form
+        Gate::authorize('manage-records');
+
         $course = $request->user()->courses()->create($request->validate($this->rules()));
 
         return redirect()
@@ -37,32 +36,12 @@ class CourseController extends Controller
 
     public function show(Course $course)
     {
-        Gate::authorize('manage-course', $course);
-
         return view('course.detail', ['course' => $course]);
-    }
-
-    public function edit(Course $course)
-    {
-        Gate::authorize('manage-course', $course);
-
-        return view('course.edit', ['course' => $course]);
-    }
-
-    public function update(Request $request, Course $course)
-    {
-        Gate::authorize('manage-course', $course);
-
-        $course->update($request->validate($this->rules()));
-
-        return redirect()
-            ->route('courses.show', $course)
-            ->with('success', 'Course updated successfully!');
     }
 
     public function destroy(Course $course)
     {
-        Gate::authorize('manage-course', $course);
+        Gate::authorize('manage-records');
 
         $course->delete();
 

@@ -19,6 +19,14 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
 
-    Route::resource('students', StudentController::class);
-    Route::resource('courses', CourseController::class);
+    Route::resource('students', StudentController::class)->only(['index']);
+    Route::resource('courses', CourseController::class)->only(['index']);
+
+    Route::middleware('can:manage-records')->group(function () {
+        Route::resource('students', StudentController::class)->only(['create', 'store', 'destroy']);
+        Route::resource('courses', CourseController::class)->only(['create', 'store', 'destroy']);
+    });
+
+    Route::resource('students', StudentController::class)->only(['show']);
+    Route::resource('courses', CourseController::class)->only(['show']);
 });

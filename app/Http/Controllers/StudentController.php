@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Student;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
 class StudentController extends Controller
@@ -11,17 +12,21 @@ class StudentController extends Controller
     public function index()
     {
         return view('student.list', [
-            'students' => Student::all(),
+            'students' => Student::latest()->get(),
         ]);
     }
 
     public function create()
     {
+        Gate::authorize('manage-records');
+
         return view('student.create');
     }
 
     public function store(Request $request)
     {
+        Gate::authorize('manage-records');
+
         $student = Student::create($request->validate($this->rules()));
 
         return redirect()
@@ -34,22 +39,10 @@ class StudentController extends Controller
         return view('student.detail', ['student' => $student]);
     }
 
-    public function edit(Student $student)
-    {
-        return view('student.edit', ['student' => $student]);
-    }
-
-    public function update(Request $request, Student $student)
-    {
-        $student->update($request->validate($this->rules($student)));
-
-        return redirect()
-            ->route('students.show', $student)
-            ->with('success', 'Student updated successfully!');
-    }
-
     public function destroy(Student $student)
     {
+        Gate::authorize('manage-records');
+
         $student->delete();
 
         return redirect()
@@ -57,13 +50,13 @@ class StudentController extends Controller
             ->with('success', 'Student deleted successfully!');
     }
 
-    private function rules(?Student $student = null): array
+    private function rules(): array
     {
         return [
             'name' => 'required|string|max:255',
             'email' => [
                 'required', 'email', 'max:255',
-                Rule::unique('students')->ignore($student?->id),
+                Rule::unique('students'),
             ],
             'phone' => 'required|string|max:20',
             'address' => 'nullable|string|max:500',

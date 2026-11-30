@@ -1,25 +1,35 @@
 <nav class="navbar">
-    <a href="{{ url('/') }}" class="brand">Training Institute</a>
-    <div>
+    <div class="navbar-inner">
+        <a href="{{ url('/') }}" class="brand">
+            <span class="brand-mark">TI</span>
+            <span class="brand-copy">
+                <strong>Training Institute</strong>
+                <small>Management portal</small>
+            </span>
+        </a>
+        <div class="nav-links">
         @auth
             <a href="{{ route('students.index') }}"
-               class="{{ request()->routeIs('students.*') ? 'active' : '' }}">
+               class="nav-link {{ request()->routeIs('students.*') ? 'active' : '' }}">
                 Students
             </a>
             <a href="{{ route('courses.index') }}"
-               class="{{ request()->routeIs('courses.*') ? 'active' : '' }}">
+               class="nav-link {{ request()->routeIs('courses.*') ? 'active' : '' }}">
                 Courses
             </a>
 
-            <form method="POST" action="/logout" style="display:inline">
+            <span class="role-badge">{{ auth()->user()->role === 'admin' ? 'Administrator' : 'View only' }}</span>
+
+            <form method="POST" action="/logout" class="logout-form">
                 @csrf
-                <button type="submit">Log Out</button>
+                <button type="submit" class="nav-logout">Log out</button>
             </form>
         @endauth
 
         @guest
-            <a href="/register">Register</a>
-            <a href="/login">Login</a>
+            <a href="/register" class="nav-link">Register</a>
+            <a href="/login" class="nav-link nav-login">Log in</a>
         @endguest
+        </div>
     </div>
 </nav>
