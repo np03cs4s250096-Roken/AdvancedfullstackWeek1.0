@@ -644,3 +644,27 @@ a:focus-visible {
         min-width: 650px;
     }
 }
+
+/* Search bar */
+.search-bar {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    max-width: 520px;
+}
+.search-bar input[type="search"] {
+    flex: 1;
+    padding: 0.65rem 1rem;
+    border: 1px solid #d5d9e6;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    background: #fff;
+    outline: none;
+}
+.search-bar input[type="search"]:focus {
+    border-color: #3b4fd8;
+    box-shadow: 0 0 0 3px rgba(59, 79, 216, 0.15);
+}
+.search-bar .btn {
+    white-space: nowrap;
+}

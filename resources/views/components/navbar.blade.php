@@ -9,10 +9,12 @@
         </a>
         <div class="nav-links">
         @auth
-            <a href="{{ route('students.index') }}"
+            @if(auth()->user()?->role === 'admin') {{-- students-admin-only --}}
+        <a href="{{ route('students.index') }}"
                class="nav-link {{ request()->routeIs('students.*') ? 'active' : '' }}">
                 Students
             </a>
+        @endif
             <a href="{{ route('courses.index') }}"
                class="nav-link {{ request()->routeIs('courses.*') ? 'active' : '' }}">
                 Courses
